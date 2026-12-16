@@ -16,25 +16,25 @@ class BrakeEventModel extends BrakeEvent {
   });
 
   factory BrakeEventModel.fromJson(Map<String, dynamic> j) => BrakeEventModel(
-        id: (j['id'] as num?)?.toInt(),
-        driverId: j['driver_id'] as String,
-        lat: _d(j['lat']),
-        lng: _d(j['lng']),
-        magnitude: (j['magnitude'] as num).toDouble(),
-        detectedAt: DateTime.parse(j['detected_at'] as String).toLocal(),
-        simulated: j['simulated'] as bool? ?? false,
-        alertTriggered: j['alert_triggered'] as bool? ?? false,
-      );
+    id: (j['id'] as num?)?.toInt(),
+    driverId: j['driver_id'] as String,
+    lat: _d(j['lat']),
+    lng: _d(j['lng']),
+    magnitude: (j['magnitude'] as num).toDouble(),
+    detectedAt: DateTime.parse(j['detected_at'] as String).toLocal(),
+    simulated: j['simulated'] as bool? ?? false,
+    alertTriggered: j['alert_triggered'] as bool? ?? false,
+  );
 
   static Map<String, dynamic> toInsert(BrakeEvent b) => {
-        'driver_id': b.driverId,
-        'lat': b.lat,
-        'lng': b.lng,
-        'magnitude': double.parse(b.magnitude.toStringAsFixed(2)),
-        'simulated': b.simulated,
-        'alert_triggered': b.alertTriggered,
-        'detected_at': b.detectedAt.toUtc().toIso8601String(),
-      };
+    'driver_id': b.driverId,
+    'lat': b.lat,
+    'lng': b.lng,
+    'magnitude': double.parse(b.magnitude.toStringAsFixed(2)),
+    'simulated': b.simulated,
+    'alert_triggered': b.alertTriggered,
+    'detected_at': b.detectedAt.toUtc().toIso8601String(),
+  };
 }
 
 class DrivingAlertModel extends DrivingAlert {
@@ -49,7 +49,8 @@ class DrivingAlertModel extends DrivingAlert {
     super.acknowledged,
   });
 
-  factory DrivingAlertModel.fromJson(Map<String, dynamic> j) => DrivingAlertModel(
+  factory DrivingAlertModel.fromJson(Map<String, dynamic> j) =>
+      DrivingAlertModel(
         id: (j['id'] as num?)?.toInt(),
         driverId: j['driver_id'] as String,
         brakeId: (j['brake_id'] as num?)?.toInt(),
@@ -61,12 +62,12 @@ class DrivingAlertModel extends DrivingAlert {
       );
 
   static Map<String, dynamic> toInsert(DrivingAlert a) => {
-        'driver_id': a.driverId,
-        'brake_id': a.brakeId,
-        'message': a.message,
-        'lat': a.lat,
-        'lng': a.lng,
-        'acknowledged': a.acknowledged,
-        'created_at': a.createdAt.toUtc().toIso8601String(),
-      };
+    'driver_id': a.driverId,
+    'brake_id': a.brakeId,
+    'message': a.message,
+    'lat': a.lat,
+    'lng': a.lng,
+    'acknowledged': a.acknowledged,
+    'created_at': a.createdAt.toUtc().toIso8601String(),
+  };
 }

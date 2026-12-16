@@ -23,7 +23,8 @@ class BrakeRemoteDataSource {
     return BrakeEventModel.fromJson(saved);
   }
 
-  Future<void> insertAlert(Map<String, dynamic> row) => _client.from('alerts').insert(row);
+  Future<void> insertAlert(Map<String, dynamic> row) =>
+      _client.from('alerts').insert(row);
 
   Stream<List<DrivingAlertModel>> watchAlerts(String driverId) => _client
       .from('alerts')
@@ -33,5 +34,6 @@ class BrakeRemoteDataSource {
       .limit(20)
       .map((rows) => rows.map(DrivingAlertModel.fromJson).toList());
 
-  Future<void> acknowledge(int id) => _client.from('alerts').update({'acknowledged': true}).eq('id', id);
+  Future<void> acknowledge(int id) =>
+      _client.from('alerts').update({'acknowledged': true}).eq('id', id);
 }

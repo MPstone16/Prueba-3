@@ -10,7 +10,8 @@ class VehiclePositionModel extends VehiclePosition {
     super.simulated,
   });
 
-  factory VehiclePositionModel.fromJson(Map<String, dynamic> json) => VehiclePositionModel(
+  factory VehiclePositionModel.fromJson(Map<String, dynamic> json) =>
+      VehiclePositionModel(
         id: (json['id'] as num?)?.toInt(),
         driverId: json['driver_id'] as String,
         lat: (json['lat'] as num).toDouble(),
@@ -20,10 +21,10 @@ class VehiclePositionModel extends VehiclePosition {
       );
 
   static Map<String, dynamic> toInsert(VehiclePosition p) => {
-        'driver_id': p.driverId,
-        'lat': p.lat,
-        'lng': p.lng,
-        'simulated': p.simulated,
-        'recorded_at': p.recordedAt.toUtc().toIso8601String(),
-      };
+    'driver_id': p.driverId,
+    'lat': p.lat,
+    'lng': p.lng,
+    'simulated': p.simulated,
+    'recorded_at': p.recordedAt.toUtc().toIso8601String(),
+  };
 }

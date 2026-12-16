@@ -18,7 +18,8 @@ class SupervisorAlertsState extends Equatable {
 
 /// Escucha en tiempo real las alertas de conducción brusca.
 class SupervisorAlertsCubit extends Cubit<SupervisorAlertsState> {
-  SupervisorAlertsCubit(this._brakes, this.driverId) : super(const SupervisorAlertsState());
+  SupervisorAlertsCubit(this._brakes, this.driverId)
+    : super(const SupervisorAlertsState());
 
   final BrakeRepository _brakes;
   final String driverId;
@@ -27,13 +28,21 @@ class SupervisorAlertsCubit extends Cubit<SupervisorAlertsState> {
   void start() {
     _sub = _brakes.watchAlerts(driverId).listen((alerts) {
       if (isClosed) return;
-      emit(SupervisorAlertsState(pending: alerts.where((a) => !a.acknowledged).toList()));
+      emit(
+        SupervisorAlertsState(
+          pending: alerts.where((a) => !a.acknowledged).toList(),
+        ),
+      );
     }, onError: (_) {});
   }
 
   Future<void> acknowledge(DrivingAlert alert) async {
     if (alert.id == null) return;
-    emit(SupervisorAlertsState(pending: state.pending.where((a) => a.id != alert.id).toList()));
+    emit(
+      SupervisorAlertsState(
+        pending: state.pending.where((a) => a.id != alert.id).toList(),
+      ),
+    );
     try {
       await _brakes.acknowledgeAlert(alert.id!);
     } catch (_) {}

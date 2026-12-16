@@ -13,13 +13,16 @@ class BrakeRepositoryImpl implements BrakeRepository {
   Future<BrakeEvent?> lastBrake(String driverId) => _remote.lastBrake(driverId);
 
   @override
-  Future<BrakeEvent> save(BrakeEvent brake) => _remote.insertBrake(BrakeEventModel.toInsert(brake));
+  Future<BrakeEvent> save(BrakeEvent brake) =>
+      _remote.insertBrake(BrakeEventModel.toInsert(brake));
 
   @override
-  Future<void> createAlert(DrivingAlert alert) => _remote.insertAlert(DrivingAlertModel.toInsert(alert));
+  Future<void> createAlert(DrivingAlert alert) =>
+      _remote.insertAlert(DrivingAlertModel.toInsert(alert));
 
   @override
-  Stream<List<DrivingAlert>> watchAlerts(String driverId) => _remote.watchAlerts(driverId);
+  Stream<List<DrivingAlert>> watchAlerts(String driverId) =>
+      _remote.watchAlerts(driverId);
 
   @override
   Future<void> acknowledgeAlert(int id) => _remote.acknowledge(id);

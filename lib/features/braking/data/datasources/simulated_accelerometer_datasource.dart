@@ -30,7 +30,15 @@ class SimulatedAccelerometerDataSource {
             x += noise(1.2);
             _spikeRemaining--;
           }
-          controller.add(AccelReading(x: x, y: y, z: z, timestamp: DateTime.now(), simulated: true));
+          controller.add(
+            AccelReading(
+              x: x,
+              y: y,
+              z: z,
+              timestamp: DateTime.now(),
+              simulated: true,
+            ),
+          );
         });
       },
       onCancel: () => timer?.cancel(),

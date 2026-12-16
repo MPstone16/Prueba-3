@@ -24,13 +24,22 @@ class AppTheme {
         error: AppColors.danger,
       ),
     );
-    final text = base.textTheme.apply(bodyColor: AppColors.ink, displayColor: AppColors.ink);
+    final text = base.textTheme.apply(
+      bodyColor: AppColors.ink,
+      displayColor: AppColors.ink,
+    );
     return base.copyWith(
       textTheme: text.copyWith(
-        headlineMedium: text.headlineMedium?.copyWith(fontWeight: FontWeight.w900, letterSpacing: -0.5),
+        headlineMedium: text.headlineMedium?.copyWith(
+          fontWeight: FontWeight.w900,
+          letterSpacing: -0.5,
+        ),
         titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w900),
         titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w800),
-        labelLarge: text.labelLarge?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 0.4),
+        labelLarge: text.labelLarge?.copyWith(
+          fontWeight: FontWeight.w800,
+          letterSpacing: 0.4,
+        ),
       ),
       inputDecorationTheme: const InputDecorationTheme(
         filled: true,
@@ -51,10 +60,14 @@ class AppTheme {
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? AppColors.ink : AppColors.white,
+          (s) => s.contains(WidgetState.selected)
+              ? AppColors.ink
+              : AppColors.white,
         ),
         trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? AppColors.signal : AppColors.soft,
+          (s) => s.contains(WidgetState.selected)
+              ? AppColors.signal
+              : AppColors.soft,
         ),
         trackOutlineColor: const WidgetStatePropertyAll(AppColors.ink),
         trackOutlineWidth: const WidgetStatePropertyAll(2),
@@ -62,7 +75,10 @@ class AppTheme {
       snackBarTheme: const SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.ink,
-        contentTextStyle: TextStyle(color: AppColors.white, fontWeight: FontWeight.w700),
+        contentTextStyle: TextStyle(
+          color: AppColors.white,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }

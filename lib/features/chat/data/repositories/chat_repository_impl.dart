@@ -11,8 +11,10 @@ class ChatRepositoryImpl implements ChatRepository {
   Stream<List<ChatMessage>> watchMessages() => _remote.watch();
 
   @override
-  Future<void> send(ChatSender sender, String content) => _remote.insert(sender.name, content.trim());
+  Future<void> send(ChatSender sender, String content) =>
+      _remote.insert(sender.name, content.trim());
 
   @override
-  Future<void> sendSystem(String content) => _remote.insert(ChatSender.sistema.name, content);
+  Future<void> sendSystem(String content) =>
+      _remote.insert(ChatSender.sistema.name, content);
 }

@@ -9,11 +9,13 @@ class PositionRepositoryImpl implements PositionRepository {
   final PositionRemoteDataSource _remote;
 
   @override
-  Future<void> save(VehiclePosition position) => _remote.insert(VehiclePositionModel.toInsert(position));
+  Future<void> save(VehiclePosition position) =>
+      _remote.insert(VehiclePositionModel.toInsert(position));
 
   @override
   Future<VehiclePosition?> latest(String driverId) => _remote.latest(driverId);
 
   @override
-  Stream<VehiclePosition> watchLatest(String driverId) => _remote.watchLatest(driverId);
+  Stream<VehiclePosition> watchLatest(String driverId) =>
+      _remote.watchLatest(driverId);
 }

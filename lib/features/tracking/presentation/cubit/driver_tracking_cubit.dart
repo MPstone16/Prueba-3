@@ -8,7 +8,14 @@ import '../../domain/entities/vehicle_position.dart';
 import '../../domain/repositories/device_location_repository.dart';
 import '../../domain/usecases/send_current_position.dart';
 
-enum TrackingStatus { initial, requesting, denied, serviceDisabled, tracking, stopped }
+enum TrackingStatus {
+  initial,
+  requesting,
+  denied,
+  serviceDisabled,
+  tracking,
+  stopped,
+}
 
 class DriverTrackingState extends Equatable {
   const DriverTrackingState({
@@ -38,19 +45,26 @@ class DriverTrackingState extends Equatable {
     bool clearError = false,
     bool? deniedForever,
     bool? simulated,
-  }) =>
-      DriverTrackingState(
-        status: status ?? this.status,
-        lastSent: lastSent ?? this.lastSent,
-        sentCount: sentCount ?? this.sentCount,
-        secondsToNext: secondsToNext ?? this.secondsToNext,
-        error: clearError ? null : (error ?? this.error),
-        deniedForever: deniedForever ?? this.deniedForever,
-        simulated: simulated ?? this.simulated,
-      );
+  }) => DriverTrackingState(
+    status: status ?? this.status,
+    lastSent: lastSent ?? this.lastSent,
+    sentCount: sentCount ?? this.sentCount,
+    secondsToNext: secondsToNext ?? this.secondsToNext,
+    error: clearError ? null : (error ?? this.error),
+    deniedForever: deniedForever ?? this.deniedForever,
+    simulated: simulated ?? this.simulated,
+  );
 
   @override
-  List<Object?> get props => [status, lastSent, sentCount, secondsToNext, error, deniedForever, simulated];
+  List<Object?> get props => [
+    status,
+    lastSent,
+    sentCount,
+    secondsToNext,
+    error,
+    deniedForever,
+    simulated,
+  ];
 }
 
 /// Envía la posición del conductor cada [interval] mientras su pantalla está abierta.
@@ -60,7 +74,7 @@ class DriverTrackingCubit extends Cubit<DriverTrackingState> {
     required this._sendPosition,
     required this.driverId,
     required this.interval,
-  })  : super(const DriverTrackingState());
+  }) : super(const DriverTrackingState());
 
   final DeviceLocationRepository _location;
   final SendCurrentPosition _sendPosition;
@@ -72,25 +86,44 @@ class DriverTrackingCubit extends Cubit<DriverTrackingState> {
 
   Future<void> start() async {
     _cancelTimers();
-    emit(state.copyWith(status: TrackingStatus.requesting, simulated: _location.isSimulated, clearError: true));
+    emit(
+      state.copyWith(
+        status: TrackingStatus.requesting,
+        simulated: _location.isSimulated,
+        clearError: true,
+      ),
+    );
     if (_location.isSimulated) _location.resetSimulation();
 
     final access = await _location.requestAccess();
     if (isClosed || state.status == TrackingStatus.stopped) return;
 
     if (access != LocationAccessStatus.granted) {
-      emit(state.copyWith(
-        status: access == LocationAccessStatus.serviceDisabled ? TrackingStatus.serviceDisabled : TrackingStatus.denied,
-        deniedForever: access == LocationAccessStatus.deniedForever,
-      ));
+      emit(
+        state.copyWith(
+          status: access == LocationAccessStatus.serviceDisabled
+              ? TrackingStatus.serviceDisabled
+              : TrackingStatus.denied,
+          deniedForever: access == LocationAccessStatus.deniedForever,
+        ),
+      );
       return;
     }
 
-    emit(state.copyWith(status: TrackingStatus.tracking, secondsToNext: interval.inSeconds));
+    emit(
+      state.copyWith(
+        status: TrackingStatus.tracking,
+        secondsToNext: interval.inSeconds,
+      ),
+    );
     _sendTimer = Timer.periodic(interval, (_) => _send());
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (isClosed || state.status != TrackingStatus.tracking) return;
-      emit(state.copyWith(secondsToNext: state.secondsToNext > 0 ? state.secondsToNext - 1 : 0));
+      emit(
+        state.copyWith(
+          secondsToNext: state.secondsToNext > 0 ? state.secondsToNext - 1 : 0,
+        ),
+      );
     });
     await _send();
   }
@@ -100,15 +133,22 @@ class DriverTrackingCubit extends Cubit<DriverTrackingState> {
     try {
       final p = await _sendPosition(driverId);
       if (isClosed || state.status != TrackingStatus.tracking) return;
-      emit(state.copyWith(
-        lastSent: p,
-        sentCount: state.sentCount + 1,
-        secondsToNext: interval.inSeconds,
-        clearError: true,
-      ));
+      emit(
+        state.copyWith(
+          lastSent: p,
+          sentCount: state.sentCount + 1,
+          secondsToNext: interval.inSeconds,
+          clearError: true,
+        ),
+      );
     } catch (e) {
       if (isClosed || state.status != TrackingStatus.tracking) return;
-      emit(state.copyWith(error: 'No se pudo enviar la posición. Se reintentará en el próximo ciclo.', secondsToNext: interval.inSeconds));
+      emit(
+        state.copyWith(
+          error: 'No se pudo enviar la posición. Se reintentará en el próximo ciclo.',
+          secondsToNext: interval.inSeconds,
+        ),
+      );
     }
   }
 
@@ -116,7 +156,9 @@ class DriverTrackingCubit extends Cubit<DriverTrackingState> {
   Future<LatLng?> positionForEvent() async {
     if (state.status != TrackingStatus.tracking) return state.lastSent?.latLng;
     try {
-      return await _location.currentLocation().timeout(const Duration(seconds: 4));
+      return await _location.currentLocation().timeout(
+        const Duration(seconds: 4),
+      );
     } catch (_) {
       return state.lastSent?.latLng;
     }

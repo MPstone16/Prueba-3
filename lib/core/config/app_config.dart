@@ -30,9 +30,10 @@ class AppConfig {
   /// Dos frenazos dentro de esta ventana = conducción peligrosa.
   static const dangerousWindow = Duration(minutes: 1);
 
-  // Rutas (OSRM, servicio público y gratuito)
+  // Rutas: Valhalla (principal) y OSRM (respaldo), servidores públicos gratuitos
+  static const valhallaBaseUrl = 'https://valhalla1.openstreetmap.de';
   static const osrmBaseUrl = 'https://router.project-osrm.org';
-  static const routeTimeout = Duration(seconds: 12);
+  static const routeTimeout = Duration(seconds: 8);
 
   // Mapa (OpenStreetMap)
   static const osmTileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';

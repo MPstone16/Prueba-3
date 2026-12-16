@@ -28,5 +28,14 @@ class BrakeEvent extends Equatable {
   bool get hasPosition => lat != null && lng != null;
 
   @override
-  List<Object?> get props => [id, driverId, lat, lng, magnitude, detectedAt, simulated, alertTriggered];
+  List<Object?> get props => [
+    id,
+    driverId,
+    lat,
+    lng,
+    magnitude,
+    detectedAt,
+    simulated,
+    alertTriggered,
+  ];
 }

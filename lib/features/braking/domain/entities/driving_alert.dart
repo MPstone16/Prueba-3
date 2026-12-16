@@ -23,5 +23,14 @@ class DrivingAlert extends Equatable {
   final bool acknowledged;
 
   @override
-  List<Object?> get props => [id, driverId, brakeId, message, lat, lng, createdAt, acknowledged];
+  List<Object?> get props => [
+    id,
+    driverId,
+    brakeId,
+    message,
+    lat,
+    lng,
+    createdAt,
+    acknowledged,
+  ];
 }

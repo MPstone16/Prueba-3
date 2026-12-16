@@ -6,6 +6,7 @@ import '../../../../core/di/app_dependencies.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/neo_widgets.dart';
+import '../../../../core/widgets/truck_loader.dart';
 import '../../../braking/presentation/cubit/supervisor_alerts_cubit.dart';
 import '../../../braking/presentation/widgets/alert_banner.dart';
 import '../../../chat/domain/entities/chat_message.dart';
@@ -19,16 +20,25 @@ import '../../../tracking/presentation/widgets/vehicle_map.dart';
 class SupervisorPage extends StatelessWidget {
   const SupervisorPage({super.key});
 
-  static Route<void> route() => MaterialPageRoute(builder: (_) => const SupervisorPage());
+  static Route<void> route() =>
+      MaterialPageRoute(builder: (_) => const SupervisorPage());
 
   @override
   Widget build(BuildContext context) {
     final deps = context.read<AppDependencies>();
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => SupervisorMapCubit(deps.positions, AppConfig.driverId)..start()),
-        BlocProvider(create: (_) => SupervisorAlertsCubit(deps.brakes, AppConfig.driverId)..start()),
-        BlocProvider(create: (_) => EtaCubit(deps.routes, AppConfig.deliveryPoint)),
+        BlocProvider(
+          create: (_) =>
+              SupervisorMapCubit(deps.positions, AppConfig.driverId)..start(),
+        ),
+        BlocProvider(
+          create: (_) =>
+              SupervisorAlertsCubit(deps.brakes, AppConfig.driverId)..start(),
+        ),
+        BlocProvider(
+          create: (_) => EtaCubit(deps.routes, AppConfig.deliveryPoint),
+        ),
       ],
       child: const _SupervisorView(),
     );
@@ -57,7 +67,9 @@ class _SupervisorViewState extends State<_SupervisorView> {
       listenWhen: (a, b) => !_etaRequestedOnOpen && !b.loading,
       listener: (context, s) {
         _etaRequestedOnOpen = true;
-        if (s.position != null) context.read<EtaCubit>().refresh(s.position!.latLng);
+        if (s.position != null) {
+          context.read<EtaCubit>().refresh(s.position!.latLng);
+        }
       },
       child: Scaffold(
         body: SafeArea(
@@ -83,7 +95,9 @@ class _SupervisorViewState extends State<_SupervisorView> {
                       label: 'Abrir chat con conductor',
                       icon: Icons.chat_bubble,
                       color: AppColors.white,
-                      onPressed: () => Navigator.of(context).push(ChatPage.route(ChatSender.supervisor)),
+                      onPressed: () =>
+                          Navigator.of(context)
+                              .push(ChatPage.route(ChatSender.supervisor)),
                     ),
                   ],
                 ),
@@ -115,7 +129,9 @@ class _MapCard extends StatelessWidget {
                   'Vehículo en el mapa',
                   icon: Icons.location_on,
                   trailing: NeoBadge(
-                    s.liveUpdates > 0 ? 'EN VIVO · ${s.liveUpdates}' : 'EN VIVO',
+                    s.liveUpdates > 0
+                        ? 'EN VIVO · ${s.liveUpdates}'
+                        : 'EN VIVO',
                     icon: Icons.bolt,
                     color: AppColors.ok,
                     foreground: AppColors.white,
@@ -125,16 +141,22 @@ class _MapCard extends StatelessWidget {
               Container(
                 height: 340,
                 decoration: const BoxDecoration(
-                  border: Border.symmetric(horizontal: BorderSide(color: AppColors.ink, width: 3)),
-                ),
-                child: BlocBuilder<EtaCubit, EtaState>(
-                  buildWhen: (a, b) => a.estimate != b.estimate,
-                  builder: (context, eta) => VehicleMap(
-                    vehicle: p?.latLng,
-                    delivery: AppConfig.deliveryPoint,
-                    route: eta.estimate?.geometry ?? const [],
+                  border: Border.symmetric(
+                    horizontal: BorderSide(color: AppColors.ink, width: 3),
                   ),
                 ),
+                child: s.loading
+                    ? const Center(
+                        child: TruckLoader(message: 'Ubicando el vehículo…'),
+                      )
+                    : BlocBuilder<EtaCubit, EtaState>(
+                        buildWhen: (a, b) => a.estimate != b.estimate,
+                        builder: (context, eta) => VehicleMap(
+                          vehicle: p?.latLng,
+                          delivery: AppConfig.deliveryPoint,
+                          route: eta.estimate?.geometry ?? const [],
+                        ),
+                      ),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
@@ -142,10 +164,13 @@ class _MapCard extends StatelessWidget {
                   s.loading
                       ? 'Cargando posición…'
                       : p == null
-                          ? (s.error ?? 'Aún no hay posiciones del conductor.')
-                          : 'Última posición: ${formatCoord(p.lat)}, ${formatCoord(p.lng)} · ${formatTime(p.recordedAt)}'
-                              '${p.simulated ? ' · simulada' : ''}',
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                      ? (s.error ?? 'Aún no hay posiciones del conductor.')
+                      : 'Última posición: ${formatCoord(p.lat)}, ${formatCoord(p.lng)} · ${formatTime(p.recordedAt)}'
+                            '${p.simulated ? ' · simulada' : ''}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],

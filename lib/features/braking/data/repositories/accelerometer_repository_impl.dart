@@ -50,12 +50,14 @@ class AccelerometerRepositoryImpl implements AccelerometerRepository {
     }
     // Sobre la última lectura real se suma una desaceleración brusca de 9 m/s².
     final base = _lastReal;
-    _injected.add(AccelReading(
-      x: base?.x ?? 0,
-      y: base?.y ?? 9.81,
-      z: (base?.z ?? 0) - 9.0,
-      timestamp: DateTime.now(),
-      simulated: true,
-    ));
+    _injected.add(
+      AccelReading(
+        x: base?.x ?? 0,
+        y: base?.y ?? 9.81,
+        z: (base?.z ?? 0) - 9.0,
+        timestamp: DateTime.now(),
+        simulated: true,
+      ),
+    );
   }
 }

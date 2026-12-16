@@ -18,7 +18,8 @@ class FakeBrakeRepository implements BrakeRepository {
   final alerts = <DrivingAlert>[];
 
   @override
-  Future<BrakeEvent?> lastBrake(String driverId) async => brakes.isEmpty ? null : brakes.last;
+  Future<BrakeEvent?> lastBrake(String driverId) async =>
+      brakes.isEmpty ? null : brakes.last;
 
   @override
   Future<BrakeEvent> save(BrakeEvent b) async {
@@ -40,7 +41,8 @@ class FakeBrakeRepository implements BrakeRepository {
   Future<void> createAlert(DrivingAlert alert) async => alerts.add(alert);
 
   @override
-  Stream<List<DrivingAlert>> watchAlerts(String driverId) => const Stream.empty();
+  Stream<List<DrivingAlert>> watchAlerts(String driverId) =>
+      const Stream.empty();
 
   @override
   Future<void> acknowledgeAlert(int id) async {}
@@ -70,13 +72,31 @@ void main() {
       expect(policy.isDangerous(previous: null, current: t0), isFalse);
     });
     test('segundo frenazo a los 30 s es peligroso', () {
-      expect(policy.isDangerous(previous: t0, current: t0.add(const Duration(seconds: 30))), isTrue);
+      expect(
+        policy.isDangerous(
+          previous: t0,
+          current: t0.add(const Duration(seconds: 30)),
+        ),
+        isTrue,
+      );
     });
     test('segundo frenazo a los 59 s es peligroso', () {
-      expect(policy.isDangerous(previous: t0, current: t0.add(const Duration(seconds: 59))), isTrue);
+      expect(
+        policy.isDangerous(
+          previous: t0,
+          current: t0.add(const Duration(seconds: 59)),
+        ),
+        isTrue,
+      );
     });
     test('segundo frenazo a los 61 s NO es peligroso', () {
-      expect(policy.isDangerous(previous: t0, current: t0.add(const Duration(seconds: 61))), isFalse);
+      expect(
+        policy.isDangerous(
+          previous: t0,
+          current: t0.add(const Duration(seconds: 61)),
+        ),
+        isFalse,
+      );
     });
   });
 
@@ -84,21 +104,31 @@ void main() {
     test('ignora fuerzas bajo el umbral', () {
       expect(BrakeDetector().process(2.0, t0), isFalse);
     });
-    test('detecta fuerza sobre el umbral y no cuenta dos veces el mismo frenazo', () {
-      final d = BrakeDetector();
-      expect(d.process(8.0, t0), isTrue);
-      expect(d.process(8.0, t0.add(const Duration(milliseconds: 200))), isFalse);
-      expect(d.process(8.0, t0.add(const Duration(seconds: 4))), isTrue);
-    });
-    test('el filtro de gravedad elimina la gravedad y resalta la desaceleración', () {
-      final f = GravityFilter();
-      AccelReading r(double z) => AccelReading(x: 0, y: 9.81, z: z, timestamp: t0, simulated: true);
-      for (var i = 0; i < 30; i++) {
-        f.netForce(r(0));
-      }
-      expect(f.netForce(r(0)), lessThan(0.1));
-      expect(f.netForce(r(-8.5)), greaterThan(6.0));
-    });
+    test(
+      'detecta fuerza sobre el umbral y no cuenta dos veces el mismo frenazo',
+      () {
+        final d = BrakeDetector();
+        expect(d.process(8.0, t0), isTrue);
+        expect(
+          d.process(8.0, t0.add(const Duration(milliseconds: 200))),
+          isFalse,
+        );
+        expect(d.process(8.0, t0.add(const Duration(seconds: 4))), isTrue);
+      },
+    );
+    test(
+      'el filtro de gravedad elimina la gravedad y resalta la desaceleración',
+      () {
+        final f = GravityFilter();
+        AccelReading r(double z) =>
+            AccelReading(x: 0, y: 9.81, z: z, timestamp: t0, simulated: true);
+        for (var i = 0; i < 30; i++) {
+          f.netForce(r(0));
+        }
+        expect(f.netForce(r(0)), lessThan(0.1));
+        expect(f.netForce(r(-8.5)), greaterThan(6.0));
+      },
+    );
   });
 
   group('RegisterBrake (escenarios)', () {
@@ -112,8 +142,13 @@ void main() {
       register = RegisterBrake(brakes, chat);
     });
 
-    Future<BrakeRegistration> brakeAt(DateTime at) =>
-        register(driverId: 'C1', magnitude: 7.5, detectedAt: at, simulated: true, position: pos);
+    Future<BrakeRegistration> brakeAt(DateTime at) => register(
+      driverId: 'C1',
+      magnitude: 7.5,
+      detectedAt: at,
+      simulated: true,
+      position: pos,
+    );
 
     test('Frenazo aislado: se guarda con posición y no avisa', () async {
       final r = await brakeAt(t0);
@@ -133,13 +168,16 @@ void main() {
       expect(chat.system.single, contains('Conducción brusca'));
     });
 
-    test('Frenazos separados: segundo frenazo después de 1 min no avisa', () async {
-      await brakeAt(t0);
-      final r = await brakeAt(t0.add(const Duration(seconds: 75)));
-      expect(r.dangerous, isFalse);
-      expect(brakes.brakes, hasLength(2));
-      expect(brakes.alerts, isEmpty);
-      expect(chat.system, isEmpty);
-    });
+    test(
+      'Frenazos separados: segundo frenazo después de 1 min no avisa',
+      () async {
+        await brakeAt(t0);
+        final r = await brakeAt(t0.add(const Duration(seconds: 75)));
+        expect(r.dangerous, isFalse);
+        expect(brakes.brakes, hasLength(2));
+        expect(brakes.alerts, isEmpty);
+        expect(chat.system, isEmpty);
+      },
+    );
   });
 }

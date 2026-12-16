@@ -17,7 +17,9 @@ class MessageBubble extends StatelessWidget {
     return Align(
       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.78),
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.78,
+        ),
         child: Container(
           margin: const EdgeInsets.symmetric(vertical: 6),
           padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
@@ -30,20 +32,38 @@ class MessageBubble extends StatelessWidget {
               bottomLeft: Radius.circular(mine ? 10 : 0),
               bottomRight: Radius.circular(mine ? 0 : 10),
             ),
-            boxShadow: const [BoxShadow(color: AppColors.ink, offset: Offset(3, 3))],
+            boxShadow: const [
+              BoxShadow(color: AppColors.ink, offset: Offset(3, 3)),
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 message.sender.label.toUpperCase(),
-                style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 10, letterSpacing: 0.8),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w900,
+                  fontSize: 10,
+                  letterSpacing: 0.8,
+                ),
               ),
               const SizedBox(height: 2),
-              Text(message.content, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+              Text(
+                message.content,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  fontSize: 15,
+                ),
+              ),
               const SizedBox(height: 4),
-              Text(formatTime(message.createdAt),
-                  style: const TextStyle(fontSize: 10, color: AppColors.muted, fontWeight: FontWeight.w700)),
+              Text(
+                formatTime(message.createdAt),
+                style: const TextStyle(
+                  fontSize: 10,
+                  color: AppColors.muted,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ],
           ),
         ),
@@ -77,19 +97,43 @@ class _SystemMessage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(children: [
-                      const Icon(Icons.smart_toy_outlined, color: AppColors.signal, size: 16),
-                      const SizedBox(width: 6),
-                      const Text('MENSAJE DEL SISTEMA',
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.smart_toy_outlined,
+                          color: AppColors.signal,
+                          size: 16,
+                        ),
+                        const SizedBox(width: 6),
+                        const Text(
+                          'MENSAJE DEL SISTEMA',
                           style: TextStyle(
-                              color: AppColors.signal, fontWeight: FontWeight.w900, fontSize: 11, letterSpacing: 0.8)),
-                      const Spacer(),
-                      Text(formatTime(message.createdAt),
-                          style: const TextStyle(color: AppColors.soft, fontSize: 10, fontWeight: FontWeight.w700)),
-                    ]),
+                            color: AppColors.signal,
+                            fontWeight: FontWeight.w900,
+                            fontSize: 11,
+                            letterSpacing: 0.8,
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(
+                          formatTime(message.createdAt),
+                          style: const TextStyle(
+                            color: AppColors.soft,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 6),
-                    Text(message.content,
-                        style: const TextStyle(color: AppColors.white, fontWeight: FontWeight.w700, height: 1.3)),
+                    Text(
+                      message.content,
+                      style: const TextStyle(
+                        color: AppColors.white,
+                        fontWeight: FontWeight.w700,
+                        height: 1.3,
+                      ),
+                    ),
                   ],
                 ),
               ),

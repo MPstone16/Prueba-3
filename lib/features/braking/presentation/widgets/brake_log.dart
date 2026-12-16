@@ -13,7 +13,8 @@ class BrakeLog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<DriverBrakingCubit, DriverBrakingState>(
-      buildWhen: (a, b) => a.brakes != b.brakes || a.outcomeMessage != b.outcomeMessage,
+      buildWhen: (a, b) =>
+          a.brakes != b.brakes || a.outcomeMessage != b.outcomeMessage,
       builder: (context, s) {
         final danger = s.outcome == BrakeOutcome.dangerous;
         return Column(
@@ -26,17 +27,24 @@ class BrakeLog extends StatelessWidget {
                   BrakeOutcome.error => AppColors.soft,
                   _ => AppColors.signal,
                 },
-                child: Row(children: [
-                  Icon(danger ? Icons.warning_amber : Icons.check_circle_outline,
-                      color: danger ? AppColors.white : AppColors.ink),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      s.outcomeMessage!,
-                      style: TextStyle(fontWeight: FontWeight.w900, color: danger ? AppColors.white : AppColors.ink),
+                child: Row(
+                  children: [
+                    Icon(
+                      danger ? Icons.warning_amber : Icons.check_circle_outline,
+                      color: danger ? AppColors.white : AppColors.ink,
                     ),
-                  ),
-                ]),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        s.outcomeMessage!,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w900,
+                          color: danger ? AppColors.white : AppColors.ink,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 14),
             ],
@@ -44,34 +52,59 @@ class BrakeLog extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  NeoSectionTitle('Frenazos registrados',
-                      icon: Icons.list_alt, trailing: NeoBadge('${s.brakes.length}')),
+                  NeoSectionTitle(
+                    'Frenazos registrados',
+                    icon: Icons.list_alt,
+                    trailing: NeoBadge('${s.brakes.length}'),
+                  ),
                   const SizedBox(height: 8),
                   if (s.brakes.isEmpty)
-                    const Text('Sin frenazos en esta sesión.',
-                        style: TextStyle(color: AppColors.muted, fontWeight: FontWeight.w600))
+                    const Text(
+                      'Sin frenazos en esta sesión.',
+                      style: TextStyle(
+                        color: AppColors.muted,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    )
                   else
                     for (final b in s.brakes)
                       Container(
                         padding: const EdgeInsets.symmetric(vertical: 8),
-                        decoration:
-                            const BoxDecoration(border: Border(top: BorderSide(color: AppColors.soft, width: 2))),
-                        child: Row(children: [
-                          Text(formatTime(b.detectedAt), style: const TextStyle(fontWeight: FontWeight.w900)),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              '${b.magnitude.toStringAsFixed(1)} m/s² · '
-                              '${b.hasPosition ? '${formatCoord(b.lat!)}, ${formatCoord(b.lng!)}' : 'sin posición'}',
-                              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                        decoration: const BoxDecoration(
+                          border: Border(
+                            top: BorderSide(color: AppColors.soft, width: 2),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Text(
+                              formatTime(b.detectedAt),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w900,
+                              ),
                             ),
-                          ),
-                          NeoBadge(
-                            b.alertTriggered ? 'ALERTA' : 'AISLADO',
-                            color: b.alertTriggered ? AppColors.danger : AppColors.white,
-                            foreground: b.alertTriggered ? AppColors.white : AppColors.ink,
-                          ),
-                        ]),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Text(
+                                '${b.magnitude.toStringAsFixed(1)} m/s² · '
+                                '${b.hasPosition ? '${formatCoord(b.lat!)}, ${formatCoord(b.lng!)}' : 'sin posición'}',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            NeoBadge(
+                              b.alertTriggered ? 'ALERTA' : 'AISLADO',
+                              color: b.alertTriggered
+                                  ? AppColors.danger
+                                  : AppColors.white,
+                              foreground: b.alertTriggered
+                                  ? AppColors.white
+                                  : AppColors.ink,
+                            ),
+                          ],
+                        ),
                       ),
                 ],
               ),

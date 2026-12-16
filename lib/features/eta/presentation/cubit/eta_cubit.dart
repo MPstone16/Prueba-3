@@ -8,7 +8,11 @@ import '../../domain/repositories/route_repository.dart';
 enum EtaStatus { waitingPosition, loading, loaded, failure }
 
 class EtaState extends Equatable {
-  const EtaState({this.status = EtaStatus.waitingPosition, this.estimate, this.computedAt});
+  const EtaState({
+    this.status = EtaStatus.waitingPosition,
+    this.estimate,
+    this.computedAt,
+  });
 
   final EtaStatus status;
   final RouteEstimate? estimate;
@@ -33,10 +37,24 @@ class EtaCubit extends Cubit<EtaState> {
       return;
     }
     _lastFrom = origin;
-    emit(EtaState(status: EtaStatus.loading, estimate: state.estimate, computedAt: state.computedAt));
+    emit(
+      EtaState(
+        status: EtaStatus.loading,
+        estimate: state.estimate,
+        computedAt: state.computedAt,
+      ),
+    );
     try {
       final e = await _routes.estimate(origin, destination);
-      if (!isClosed) emit(EtaState(status: EtaStatus.loaded, estimate: e, computedAt: DateTime.now()));
+      if (!isClosed) {
+        emit(
+          EtaState(
+            status: EtaStatus.loaded,
+            estimate: e,
+            computedAt: DateTime.now(),
+          ),
+        );
+      }
     } catch (_) {
       if (!isClosed) emit(const EtaState(status: EtaStatus.failure));
     }

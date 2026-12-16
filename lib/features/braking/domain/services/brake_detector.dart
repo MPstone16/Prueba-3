@@ -3,7 +3,10 @@ import '../../../../core/config/app_config.dart';
 /// Decide si una fuerza neta corresponde a un frenazo brusco.
 /// Usa un tiempo de enfriamiento para no contar el mismo frenazo varias veces.
 class BrakeDetector {
-  BrakeDetector({this.threshold = AppConfig.brakeThreshold, this.cooldown = AppConfig.brakeCooldown});
+  BrakeDetector({
+    this.threshold = AppConfig.brakeThreshold,
+    this.cooldown = AppConfig.brakeCooldown,
+  });
 
   final double threshold;
   final Duration cooldown;

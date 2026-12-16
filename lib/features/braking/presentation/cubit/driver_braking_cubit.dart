@@ -45,21 +45,28 @@ class DriverBrakingState extends Equatable {
     List<BrakeEvent>? brakes,
     BrakeOutcome? outcome,
     String? outcomeMessage,
-  }) =>
-      DriverBrakingState(
-        reading: reading ?? this.reading,
-        netForce: netForce ?? this.netForce,
-        readingsCount: readingsCount ?? this.readingsCount,
-        sensorSimulated: sensorSimulated ?? this.sensorSimulated,
-        sensorError: sensorError ?? this.sensorError,
-        brakes: brakes ?? this.brakes,
-        outcome: outcome ?? this.outcome,
-        outcomeMessage: outcomeMessage ?? this.outcomeMessage,
-      );
+  }) => DriverBrakingState(
+    reading: reading ?? this.reading,
+    netForce: netForce ?? this.netForce,
+    readingsCount: readingsCount ?? this.readingsCount,
+    sensorSimulated: sensorSimulated ?? this.sensorSimulated,
+    sensorError: sensorError ?? this.sensorError,
+    brakes: brakes ?? this.brakes,
+    outcome: outcome ?? this.outcome,
+    outcomeMessage: outcomeMessage ?? this.outcomeMessage,
+  );
 
   @override
-  List<Object?> get props =>
-      [reading, netForce, readingsCount, sensorSimulated, sensorError, brakes, outcome, outcomeMessage];
+  List<Object?> get props => [
+    reading,
+    netForce,
+    readingsCount,
+    sensorSimulated,
+    sensorError,
+    brakes,
+    outcome,
+    outcomeMessage,
+  ];
 }
 
 /// Lee el acelerómetro, detecta frenazos y los registra.
@@ -69,7 +76,7 @@ class DriverBrakingCubit extends Cubit<DriverBrakingState> {
     required this._registerBrake,
     required this.driverId,
     required this.positionProvider,
-  })  : super(const DriverBrakingState());
+  }) : super(const DriverBrakingState());
 
   final AccelerometerRepository _accelerometer;
   final RegisterBrake _registerBrake;
@@ -88,12 +95,17 @@ class DriverBrakingCubit extends Cubit<DriverBrakingState> {
 
   void start() {
     emit(state.copyWith(sensorSimulated: _accelerometer.isSimulated));
-    _sub = _accelerometer.readings().listen(_onReading, onError: (_) {
-      if (isClosed) return;
-      emit(state.copyWith(
-        sensorError: 'Acelerómetro no disponible en este dispositivo. Active el modo simulación en la pantalla de inicio.',
-      ));
-    });
+    _sub = _accelerometer.readings().listen(
+      _onReading,
+      onError: (_) {
+        if (isClosed) return;
+        emit(
+          state.copyWith(
+            sensorError: 'Acelerómetro no disponible en este dispositivo. Active el modo simulación en la pantalla de inicio.',
+          ),
+        );
+      },
+    );
   }
 
   void _onReading(AccelReading r) {
@@ -132,16 +144,26 @@ class DriverBrakingCubit extends Cubit<DriverBrakingState> {
       final message = result.dangerous
           ? 'CONDUCCIÓN BRUSCA: 2 frenazos en menos de 1 minuto. Se avisó al supervisor.'
           : result.previous == null
-              ? 'Frenazo aislado registrado. No se avisa al supervisor.'
-              : 'Frenazo aislado registrado (el anterior fue hace más de 1 minuto). No se avisa al supervisor.';
-      emit(state.copyWith(
-        brakes: [b, ...state.brakes].take(20).toList(),
-        outcome: result.dangerous ? BrakeOutcome.dangerous : BrakeOutcome.isolated,
-        outcomeMessage: message,
-      ));
+          ? 'Frenazo aislado registrado. No se avisa al supervisor.'
+          : 'Frenazo aislado registrado (el anterior fue hace más de 1 minuto). No se avisa al supervisor.';
+      emit(
+        state.copyWith(
+          brakes: [b, ...state.brakes].take(20).toList(),
+          outcome: result.dangerous
+              ? BrakeOutcome.dangerous
+              : BrakeOutcome.isolated,
+          outcomeMessage: message,
+        ),
+      );
     } catch (_) {
       if (isClosed) return;
-      emit(state.copyWith(outcome: BrakeOutcome.error, outcomeMessage: 'No se pudo registrar el frenazo. Revise la conexión.'));
+      emit(
+        state.copyWith(
+          outcome: BrakeOutcome.error,
+          outcomeMessage:
+              'No se pudo registrar el frenazo. Revise la conexión.',
+        ),
+      );
     }
   }
 

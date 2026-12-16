@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/neo_widgets.dart';
+import '../../../../core/widgets/truck_loader.dart';
 import '../cubit/driver_tracking_cubit.dart';
 
 /// Estado del envío de posición del conductor (o explicación si no hay permiso).
@@ -24,11 +25,12 @@ class TrackingStatusCard extends StatelessWidget {
           case TrackingStatus.initial:
           case TrackingStatus.requesting:
             return const NeoBox(
-              child: Row(children: [
-                SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 3, color: AppColors.ink)),
-                SizedBox(width: 12),
-                Expanded(child: Text('Solicitando permiso de ubicación…', style: TextStyle(fontWeight: FontWeight.w800))),
-              ]),
+              child: Center(
+                child: TruckLoader(
+                  message: 'Solicitando permiso de ubicación…',
+                  width: 200,
+                ),
+              ),
             );
           case TrackingStatus.denied:
             return NeoNotice(
@@ -59,20 +61,27 @@ class TrackingStatusCard extends StatelessWidget {
           case TrackingStatus.serviceDisabled:
             return NeoNotice(
               title: 'GPS desactivado',
-              message: 'Activa la ubicación del teléfono. $permissionExplanation',
+              message:
+                  'Activa la ubicación del teléfono. $permissionExplanation',
               icon: Icons.gps_off,
               actions: [
                 NeoButton(
-                    label: 'Reintentar',
-                    icon: Icons.refresh,
-                    color: AppColors.white,
-                    expand: false,
-                    compact: true,
-                    onPressed: cubit.start),
+                  label: 'Reintentar',
+                  icon: Icons.refresh,
+                  color: AppColors.white,
+                  expand: false,
+                  compact: true,
+                  onPressed: cubit.start,
+                ),
               ],
             );
           case TrackingStatus.stopped:
-            return const NeoBox(child: Text('Envío de posición detenido.', style: TextStyle(fontWeight: FontWeight.w800)));
+            return const NeoBox(
+              child: Text(
+                'Envío de posición detenido.',
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+            );
           case TrackingStatus.tracking:
             final p = s.lastSent;
             return NeoBox(
@@ -89,24 +98,44 @@ class TrackingStatusCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  Row(children: [
-                    _Metric(label: 'ENVIADAS', value: '${s.sentCount}'),
-                    const SizedBox(width: 10),
-                    _Metric(label: 'PRÓXIMO ENVÍO', value: '${s.secondsToNext} s'),
-                  ]),
+                  Row(
+                    children: [
+                      _Metric(label: 'ENVIADAS', value: '${s.sentCount}'),
+                      const SizedBox(width: 10),
+                      _Metric(
+                        label: 'PRÓXIMO ENVÍO',
+                        value: '${s.secondsToNext} s',
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 10),
                   Text(
                     p == null
                         ? 'Obteniendo primera posición…'
                         : 'Última: ${formatCoord(p.lat)}, ${formatCoord(p.lng)} · ${formatTime(p.recordedAt)}',
-                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                    ),
                   ),
-                  const Text('Se guarda una posición cada 15 segundos.',
-                      style: TextStyle(fontSize: 12, color: AppColors.muted, fontWeight: FontWeight.w600)),
+                  const Text(
+                    'Se guarda una posición cada 15 segundos.',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.muted,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   if (s.error != null) ...[
                     const SizedBox(height: 6),
-                    Text(s.error!,
-                        style: const TextStyle(color: AppColors.danger, fontWeight: FontWeight.w800, fontSize: 12)),
+                    Text(
+                      s.error!,
+                      style: const TextStyle(
+                        color: AppColors.danger,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                      ),
+                    ),
                   ],
                 ],
               ),
@@ -130,10 +159,23 @@ class _Metric extends StatelessWidget {
         color: AppColors.paper,
         shadow: 0,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(label, style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 0.8)),
-          Text(value, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
-        ]),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              label,
+              style: const TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 0.8,
+              ),
+            ),
+            Text(
+              value,
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900),
+            ),
+          ],
+        ),
       ),
     );
   }

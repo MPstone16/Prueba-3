@@ -18,14 +18,17 @@ class DeviceLocationRepositoryImpl implements DeviceLocationRepository {
   @override
   Future<LocationAccessStatus> requestAccess() async {
     if (_settings.enabled) {
-      return _settings.denyLocation ? LocationAccessStatus.denied : LocationAccessStatus.granted;
+      return _settings.denyLocation
+          ? LocationAccessStatus.denied
+          : LocationAccessStatus.granted;
     }
     return _real.requestAccess();
   }
 
   @override
-  Future<LatLng> currentLocation() async =>
-      _settings.enabled ? _simulated.currentLocation() : _real.currentLocation();
+  Future<LatLng> currentLocation() async => _settings.enabled
+      ? _simulated.currentLocation()
+      : _real.currentLocation();
 
   @override
   void resetSimulation() => _simulated.reset();

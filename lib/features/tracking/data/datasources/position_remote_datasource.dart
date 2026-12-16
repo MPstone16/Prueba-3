@@ -8,7 +8,8 @@ class PositionRemoteDataSource {
   final SupabaseClient _client;
   static const _table = 'positions';
 
-  Future<void> insert(Map<String, dynamic> row) => _client.from(_table).insert(row);
+  Future<void> insert(Map<String, dynamic> row) =>
+      _client.from(_table).insert(row);
 
   Future<VehiclePositionModel?> latest(String driverId) async {
     final row = await _client

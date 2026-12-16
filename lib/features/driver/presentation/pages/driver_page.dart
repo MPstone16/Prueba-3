@@ -17,7 +17,8 @@ import '../../../tracking/presentation/widgets/tracking_status_card.dart';
 class DriverPage extends StatelessWidget {
   const DriverPage({super.key});
 
-  static Route<void> route() => MaterialPageRoute(builder: (_) => const DriverPage());
+  static Route<void> route() =>
+      MaterialPageRoute(builder: (_) => const DriverPage());
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +38,8 @@ class DriverPage extends StatelessWidget {
             accelerometer: deps.accelerometer,
             registerBrake: deps.registerBrake,
             driverId: AppConfig.driverId,
-            positionProvider: () => ctx.read<DriverTrackingCubit>().positionForEvent(),
+            positionProvider: () =>
+                ctx.read<DriverTrackingCubit>().positionForEvent(),
           )..start(),
         ),
       ],
@@ -85,7 +87,8 @@ class _DriverView extends StatelessWidget {
                       icon: Icons.car_crash,
                       color: AppColors.cone,
                       foreground: AppColors.white,
-                      onPressed: () => context.read<DriverBrakingCubit>().simulateBrake(),
+                      onPressed: () =>
+                          context.read<DriverBrakingCubit>().simulateBrake(),
                     ),
                     const SizedBox(height: 16),
                     const BrakeLog(),
@@ -94,7 +97,9 @@ class _DriverView extends StatelessWidget {
                       label: 'Abrir chat con supervisor',
                       icon: Icons.chat_bubble,
                       color: AppColors.white,
-                      onPressed: () => Navigator.of(context).push(ChatPage.route(ChatSender.conductor)),
+                      onPressed: () =>
+                          Navigator.of(context)
+                              .push(ChatPage.route(ChatSender.conductor)),
                     ),
                   ],
                 ),

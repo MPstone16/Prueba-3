@@ -125,10 +125,18 @@ class _NeoButtonState extends State<NeoButton> {
           decoration: BoxDecoration(
             color: enabled ? widget.color : AppColors.soft,
             borderRadius: BorderRadius.circular(AppTheme.radius),
-            border: Border.all(color: AppColors.ink, width: AppTheme.borderWidth),
+            border: Border.all(
+              color: AppColors.ink,
+              width: AppTheme.borderWidth,
+            ),
             boxShadow: _down
                 ? null
-                : [BoxShadow(color: AppColors.ink, offset: Offset(shadow, shadow))],
+                : [
+                    BoxShadow(
+                      color: AppColors.ink,
+                      offset: Offset(shadow, shadow),
+                    ),
+                  ],
           ),
           child: content,
         ),
@@ -139,7 +147,13 @@ class _NeoButtonState extends State<NeoButton> {
 
 /// Etiqueta pequeña con borde (estado, fuente del dato, etc.).
 class NeoBadge extends StatelessWidget {
-  const NeoBadge(this.text, {super.key, this.color = AppColors.signal, this.foreground = AppColors.ink, this.icon});
+  const NeoBadge(
+    this.text, {
+    super.key,
+    this.color = AppColors.signal,
+    this.foreground = AppColors.ink,
+    this.icon,
+  });
 
   final String text;
   final Color color;
@@ -158,10 +172,18 @@ class NeoBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (icon != null) ...[Icon(icon, size: 14, color: foreground), const SizedBox(width: 4)],
+          if (icon != null) ...[
+            Icon(icon, size: 14, color: foreground),
+            const SizedBox(width: 4),
+          ],
           Text(
             text,
-            style: TextStyle(color: foreground, fontWeight: FontWeight.w900, fontSize: 11, letterSpacing: 0.6),
+            style: TextStyle(
+              color: foreground,
+              fontWeight: FontWeight.w900,
+              fontSize: 11,
+              letterSpacing: 0.6,
+            ),
           ),
         ],
       ),
@@ -185,7 +207,11 @@ class NeoSectionTitle extends StatelessWidget {
         Expanded(
           child: Text(
             text.toUpperCase(),
-            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14, letterSpacing: 1.1),
+            style: const TextStyle(
+              fontWeight: FontWeight.w900,
+              fontSize: 14,
+              letterSpacing: 1.1,
+            ),
           ),
         ),
         ?trailing,
@@ -217,7 +243,9 @@ class NeoRoleHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       decoration: BoxDecoration(
         color: color,
-        border: const Border(bottom: BorderSide(color: AppColors.ink, width: AppTheme.borderWidth)),
+        border: const Border(
+          bottom: BorderSide(color: AppColors.ink, width: AppTheme.borderWidth),
+        ),
       ),
       child: Row(
         children: [
@@ -231,8 +259,21 @@ class NeoRoleHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(role, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20, letterSpacing: 0.5)),
-                Text(subtitle, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
+                Text(
+                  role,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 20,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12,
+                  ),
+                ),
               ],
             ),
           ),
@@ -278,11 +319,22 @@ class NeoNotice extends StatelessWidget {
             children: [
               Icon(icon, size: 22),
               const SizedBox(width: 8),
-              Expanded(child: Text(title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15))),
+              Expanded(
+                child: Text(
+                  title,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 15,
+                  ),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),
-          Text(message, style: const TextStyle(fontWeight: FontWeight.w600, height: 1.35)),
+          Text(
+            message,
+            style: const TextStyle(fontWeight: FontWeight.w600, height: 1.35),
+          ),
           if (actions.isNotEmpty) ...[
             const SizedBox(height: 12),
             Wrap(spacing: 10, runSpacing: 10, children: actions),

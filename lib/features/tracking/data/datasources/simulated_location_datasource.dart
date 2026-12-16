@@ -24,7 +24,9 @@ class SimulatedLocationDataSource {
     double noise() => (_rnd.nextDouble() - 0.5) * jitter;
     return LatLng(
       origin.latitude + (destination.latitude - origin.latitude) * t + noise(),
-      origin.longitude + (destination.longitude - origin.longitude) * t + noise(),
+      origin.longitude +
+          (destination.longitude - origin.longitude) * t +
+          noise(),
     );
   }
 }

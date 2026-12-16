@@ -13,6 +13,7 @@ import '../../features/chat/data/datasources/chat_remote_datasource.dart';
 import '../../features/chat/data/repositories/chat_repository_impl.dart';
 import '../../features/chat/domain/repositories/chat_repository.dart';
 import '../../features/eta/data/datasources/osrm_route_datasource.dart';
+import '../../features/eta/data/datasources/valhalla_route_datasource.dart';
 import '../../features/eta/data/repositories/route_repository_impl.dart';
 import '../../features/eta/domain/repositories/route_repository.dart';
 import '../../features/tracking/data/datasources/geolocator_location_datasource.dart';
@@ -41,6 +42,7 @@ class AppDependencies {
   factory AppDependencies.create(SupabaseClient client) {
     final simulation = SimulationSettings();
     final chat = ChatRepositoryImpl(ChatRemoteDataSource(client));
+    final httpClient = http.Client();
     return AppDependencies._(
       simulation: simulation,
       deviceLocation: DeviceLocationRepositoryImpl(
@@ -56,7 +58,11 @@ class AppDependencies {
       ),
       brakes: BrakeRepositoryImpl(BrakeRemoteDataSource(client)),
       chat: chat,
-      routes: RouteRepositoryImpl(simulation, OsrmRouteDataSource(http.Client())),
+      // Valhalla principal, OSRM respaldo.
+      routes: FailoverRouteRepository(simulation, [
+        ValhallaRouteDataSource(httpClient),
+        OsrmRouteDataSource(httpClient),
+      ]),
     );
   }
 
@@ -68,7 +74,8 @@ class AppDependencies {
   final ChatRepository chat;
   final RouteRepository routes;
 
-  SendCurrentPosition get sendCurrentPosition => SendCurrentPosition(deviceLocation, positions);
+  SendCurrentPosition get sendCurrentPosition =>
+      SendCurrentPosition(deviceLocation, positions);
 
   RegisterBrake get registerBrake => RegisterBrake(brakes, chat);
 }
