@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../../domain/entities/vehicle_position.dart';
 import '../../domain/repositories/device_location_repository.dart';
+import '../../domain/repositories/driver_session_repository.dart';
 import '../../domain/services/arrival_policy.dart';
 import '../../domain/usecases/notify_arrival.dart';
 import '../../domain/usecases/send_current_position.dart';
@@ -93,6 +94,7 @@ class DriverTrackingCubit extends Cubit<DriverTrackingState> {
     required this._notifyArrival,
     required this.destination,
     this.arrivalPolicy = const ArrivalPolicy(),
+    this._sessions,
   }) : super(const DriverTrackingState());
 
   final DeviceLocationRepository _location;
@@ -102,6 +104,19 @@ class DriverTrackingCubit extends Cubit<DriverTrackingState> {
   final NotifyArrival _notifyArrival;
   final LatLng destination;
   final ArrivalPolicy arrivalPolicy;
+  final DriverSessionRepository? _sessions;
+
+  /// Las escrituras de sesión se encadenan para que lleguen en orden
+  /// (un "activa" lento no debe pisar el "inactiva" de Salir).
+  Future<void> _sessionWrite = Future.value();
+
+  void _setSession(bool active) {
+    final sessions = _sessions;
+    if (sessions == null) return;
+    _sessionWrite = _sessionWrite
+        .then((_) => sessions.setActive(driverId, active))
+        .catchError((_) {});
+  }
 
   Timer? _sendTimer;
   Timer? _ticker;
@@ -138,6 +153,8 @@ class DriverTrackingCubit extends Cubit<DriverTrackingState> {
         secondsToNext: interval.inSeconds,
       ),
     );
+    // Sesión activa: el supervisor distingue "sin señal" de "salió".
+    _setSession(true);
     _sendTimer = Timer.periodic(interval, (_) => _send());
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (isClosed || state.status != TrackingStatus.tracking) return;
@@ -197,6 +214,9 @@ class DriverTrackingCubit extends Cubit<DriverTrackingState> {
 
   /// Deja de enviar posiciones (al salir del rol).
   void stop() {
+    if (state.status == TrackingStatus.tracking) {
+      _setSession(false);
+    }
     _cancelTimers();
     if (!isClosed) emit(state.copyWith(status: TrackingStatus.stopped));
   }

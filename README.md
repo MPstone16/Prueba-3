@@ -9,6 +9,8 @@ La app tiene dos roles, sin autenticación:
 
 Al llegar a 50 m o menos del punto de entrega, el conductor y el supervisor ven un aviso de llegada y el chat recibe un mensaje del sistema.
 
+El supervisor ve avisos de conexión: **sin conexión con el servidor** (su propio teléfono), **señal del vehículo perdida** (más de 45 s sin posiciones con la sesión del conductor activa) y **conductor fuera de línea** (salió con "Salir"; se registra en la tabla `driver_sessions`).
+
 Regla de negocio: un frenazo aislado solo se registra. **Dos frenazos en menos de un minuto** son conducción peligrosa: el supervisor recibe un aviso en pantalla y el chat muestra un mensaje del sistema.
 
 **Punto de entrega:** latitud `-0.2105`, longitud `-78.4910` (Quito).
@@ -93,7 +95,7 @@ Permisos de Android declarados: internet y ubicación (precisa y aproximada).
 ### 3. Pruebas
 
 ```bash
-flutter test      # 21 pruebas: regla de 1 minuto, detector, filtro de gravedad,
+flutter test      # 25 pruebas: regla de 1 minuto, detector, filtro de gravedad,
                   # RegisterBrake, respaldo de rutas, polilíneas, llegada y sensor en reposo
 flutter analyze   # análisis estático
 ```

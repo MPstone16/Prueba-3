@@ -33,6 +33,7 @@ class DriverPage extends StatelessWidget {
             interval: AppConfig.positionInterval,
             notifyArrival: deps.notifyArrival,
             destination: AppConfig.deliveryPoint,
+            sessions: deps.driverSessions,
           )..start(),
         ),
         BlocProvider(

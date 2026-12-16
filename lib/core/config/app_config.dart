@@ -20,6 +20,9 @@ class AppConfig {
   // Seguimiento
   static const positionInterval = Duration(seconds: 15);
 
+  /// Sin posiciones nuevas durante este tiempo (3 ciclos) = señal perdida.
+  static const signalLostAfter = Duration(seconds: 45);
+
   // Frenazos
   /// Fuerza neta (sin gravedad) a partir de la cual se considera frenazo brusco, en m/s².
   static const brakeThreshold = 6.0;

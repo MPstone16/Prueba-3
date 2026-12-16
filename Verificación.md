@@ -29,7 +29,7 @@
 
 ## Verificaciones complementarias
 
-**Pruebas automáticas.** `flutter test`: 21 de 21 pasan.
+**Pruebas automáticas.** `flutter test`: 25 de 25 pasan.
 - Regla de conducción peligrosa: 30 s y 59 s generan alerta; 61 s no.
 - Detector de frenazos: umbral y enfriamiento de 3 s para no contar dos veces el mismo frenazo.
 - Filtro de gravedad.
@@ -37,6 +37,11 @@
 - Respaldo Valhalla → OSRM: enfriamiento de 2 min y falla de ambos.
 - Decodificación de la polilínea de Valhalla.
 - Llegada: regla de 50 m, un único aviso por sesión y acelerómetro simulado en reposo.
+
+**Avisos de conexión (función adicional, sin capturas).** Leyendo la pantalla del supervisor en el emulador con `uiautomator`:
+- Al presionar "Salir", `driver_sessions` pasó a `active = false` y el supervisor vio "CONDUCTOR FUERA DE LÍNEA … salió a las 21:49:53".
+- Con la sesión activa y sin posiciones nuevas apareció "SE PERDIÓ LA SEÑAL DEL VEHÍCULO … (hace 46 s)" y la insignia "SIN SEÑAL · hace 46 s".
+- Al apagar la red del emulador se probó el aviso "SIN CONEXIÓN CON EL SERVIDOR".
 
 **Aviso de llegada (función adicional, fuera de los escenarios).** Con GPS real puse la ubicación del emulador en el punto de entrega (`adb emu geo fix -78.4910 -0.2105`) y entré como conductor. En Supabase quedó un solo mensaje del sistema, "LLEGADA · CONDUCTOR-01 llegó al punto de entrega a las 21:30:41 (-0.21050, -78.49100)", que no se repitió en los envíos siguientes. Por indicación del cliente no se tomaron capturas de esta función.
 

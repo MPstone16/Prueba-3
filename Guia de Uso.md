@@ -68,7 +68,11 @@ Después de entregar el vehículo, presiona **Salir**.
 
 1. Presiona **Entrar como supervisor**.
 2. **Aviso de conducción brusca:** aparece en rojo arriba de la pantalla cuando el conductor frena bruscamente dos veces en menos de un minuto. Indica la hora, los dos frenazos y la ubicación. Presiona **Entendido** para descartarlo.
-3. **Vehículo en el punto de entrega:** aviso verde que aparece en vivo cuando la última posición del vehículo está a 50 m o menos de la entrega.
+3. **Avisos de conexión:**
+   - **SIN CONEXIÓN CON EL SERVIDOR** (rojo): tu propio teléfono perdió internet; los datos pueden estar desactualizados. Desaparece solo al reconectar.
+   - **SE PERDIÓ LA SEÑAL DEL VEHÍCULO**: el conductor sigue en su pantalla pero no llegan posiciones desde hace más de 45 s (su teléfono puede estar sin conexión). La insignia del mapa cambia a **SIN SEÑAL · hace X**.
+   - **CONDUCTOR FUERA DE LÍNEA**: el conductor presionó **Salir**; no es una falla.
+   Vehículo en el punto de entrega: aviso verde que aparece en vivo cuando la última posición del vehículo está a 50 m o menos de la entrega.
 4. **Vehículo en el mapa:** es un mapa de OpenStreetMap con dos marcadores:
    - **VEHÍCULO** (amarillo): se mueve solo cada vez que llega una posición nueva; no hace falta recargar. La insignia **EN VIVO · n** cuenta cuántas posiciones llegaron.
    - **ENTREGA** (negro): fijo, en el punto de entrega (latitud -0.2105, longitud -78.4910).

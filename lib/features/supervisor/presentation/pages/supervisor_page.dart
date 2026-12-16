@@ -16,6 +16,7 @@ import '../../../eta/presentation/widgets/eta_card.dart';
 import '../../../tracking/presentation/cubit/supervisor_map_cubit.dart';
 import '../../../tracking/presentation/widgets/vehicle_map.dart';
 import '../../../tracking/presentation/widgets/arrival_banner.dart';
+import '../../../tracking/presentation/widgets/signal_status.dart';
 
 /// Pantalla del supervisor: mapa en vivo, tiempo de llegada, avisos y chat.
 class SupervisorPage extends StatelessWidget {
@@ -30,8 +31,12 @@ class SupervisorPage extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (_) =>
-              SupervisorMapCubit(deps.positions, AppConfig.driverId)..start(),
+          create: (_) => SupervisorMapCubit(
+            deps.positions,
+            AppConfig.driverId,
+            sessions: deps.driverSessions,
+            connection: deps.connectionMonitor,
+          )..start(),
         ),
         BlocProvider(
           create: (_) =>
@@ -87,6 +92,7 @@ class _SupervisorViewState extends State<_SupervisorView> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
                   children: [
+                    const SignalBanners(),
                     const AlertBanner(),
                     const ArrivalBanner(),
                     const _MapCard(),
@@ -130,14 +136,7 @@ class _MapCard extends StatelessWidget {
                 child: NeoSectionTitle(
                   'Vehículo en el mapa',
                   icon: Icons.location_on,
-                  trailing: NeoBadge(
-                    s.liveUpdates > 0
-                        ? 'EN VIVO · ${s.liveUpdates}'
-                        : 'EN VIVO',
-                    icon: Icons.bolt,
-                    color: AppColors.ok,
-                    foreground: AppColors.white,
-                  ),
+                  trailing: SignalBadge(state: s),
                 ),
               ),
               Container(

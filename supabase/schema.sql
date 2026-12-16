@@ -84,3 +84,23 @@ begin
     end if;
   end loop;
 end $$;
+
+-- 5. Sesión del conductor: distingue "salió con Salir" de "perdió la señal"
+create table if not exists public.driver_sessions (
+  driver_id  text primary key,
+  active     boolean     not null default false,
+  updated_at timestamptz not null default now()
+);
+grant select, insert, update, delete on public.driver_sessions to anon, authenticated;
+alter table public.driver_sessions enable row level security;
+drop policy if exists "app_access" on public.driver_sessions;
+create policy "app_access" on public.driver_sessions for all to anon, authenticated using (true) with check (true);
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'driver_sessions'
+  ) then
+    alter publication supabase_realtime add table public.driver_sessions;
+  end if;
+end $$;

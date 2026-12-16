@@ -20,7 +20,10 @@ import '../../features/tracking/data/datasources/geolocator_location_datasource.
 import '../../features/tracking/data/datasources/position_remote_datasource.dart';
 import '../../features/tracking/data/datasources/simulated_location_datasource.dart';
 import '../../features/tracking/data/repositories/device_location_repository_impl.dart';
+import '../../features/tracking/data/repositories/driver_session_repository_impl.dart';
 import '../../features/tracking/data/repositories/position_repository_impl.dart';
+import '../../features/tracking/domain/repositories/driver_session_repository.dart';
+import '../network/server_connection_monitor.dart';
 import '../../features/tracking/domain/repositories/device_location_repository.dart';
 import '../../features/tracking/domain/repositories/position_repository.dart';
 import '../../features/tracking/domain/usecases/notify_arrival.dart';
@@ -38,6 +41,8 @@ class AppDependencies {
     required this.brakes,
     required this.chat,
     required this.routes,
+    required this.driverSessions,
+    required this.connectionMonitor,
   });
 
   factory AppDependencies.create(SupabaseClient client) {
@@ -60,6 +65,8 @@ class AppDependencies {
       brakes: BrakeRepositoryImpl(BrakeRemoteDataSource(client)),
       chat: chat,
       // Valhalla principal, OSRM respaldo.
+      driverSessions: DriverSessionRepositoryImpl(client),
+      connectionMonitor: ServerConnectionMonitor(httpClient),
       routes: FailoverRouteRepository(simulation, [
         ValhallaRouteDataSource(httpClient),
         OsrmRouteDataSource(httpClient),
@@ -74,6 +81,8 @@ class AppDependencies {
   final BrakeRepository brakes;
   final ChatRepository chat;
   final RouteRepository routes;
+  final DriverSessionRepository driverSessions;
+  final ServerConnectionMonitor connectionMonitor;
 
   SendCurrentPosition get sendCurrentPosition =>
       SendCurrentPosition(deviceLocation, positions);
