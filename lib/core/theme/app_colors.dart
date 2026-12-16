@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Paleta neobrutalista inspirada en señalización vial y patios logísticos.
 class AppColors {

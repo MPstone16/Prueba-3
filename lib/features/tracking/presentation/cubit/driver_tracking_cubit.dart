@@ -56,13 +56,11 @@ class DriverTrackingState extends Equatable {
 /// Envía la posición del conductor cada [interval] mientras su pantalla está abierta.
 class DriverTrackingCubit extends Cubit<DriverTrackingState> {
   DriverTrackingCubit({
-    required DeviceLocationRepository location,
-    required SendCurrentPosition sendPosition,
+    required this._location,
+    required this._sendPosition,
     required this.driverId,
     required this.interval,
-  })  : _location = location,
-        _sendPosition = sendPosition,
-        super(const DriverTrackingState());
+  })  : super(const DriverTrackingState());
 
   final DeviceLocationRepository _location;
   final SendCurrentPosition _sendPosition;

@@ -65,13 +65,11 @@ class DriverBrakingState extends Equatable {
 /// Lee el acelerómetro, detecta frenazos y los registra.
 class DriverBrakingCubit extends Cubit<DriverBrakingState> {
   DriverBrakingCubit({
-    required AccelerometerRepository accelerometer,
-    required RegisterBrake registerBrake,
+    required this._accelerometer,
+    required this._registerBrake,
     required this.driverId,
     required this.positionProvider,
-  })  : _accelerometer = accelerometer,
-        _registerBrake = registerBrake,
-        super(const DriverBrakingState());
+  })  : super(const DriverBrakingState());
 
   final AccelerometerRepository _accelerometer;
   final RegisterBrake _registerBrake;

@@ -49,6 +49,12 @@ create table if not exists public.messages (
 );
 create index if not exists messages_created_idx on public.messages (created_at);
 
+-- Privilegios: el proyecto no expone tablas nuevas automáticamente
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.positions, public.brakes, public.alerts, public.messages
+  to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+
 -- RLS: acceso abierto para anon (app sin auth)
 alter table public.positions enable row level security;
 alter table public.brakes    enable row level security;
