@@ -16,7 +16,8 @@ class SensorCard extends StatelessWidget {
       buildWhen: (a, b) =>
           a.reading != b.reading ||
           a.sensorError != b.sensorError ||
-          a.sensorSimulated != b.sensorSimulated,
+          a.sensorSimulated != b.sensorSimulated ||
+          a.vehicleAtRest != b.vehicleAtRest,
       builder: (context, s) {
         final r = s.reading;
         final ratio = (s.netForce / (AppConfig.brakeThreshold * 1.5)).clamp(
@@ -38,6 +39,14 @@ class SensorCard extends StatelessWidget {
                   foreground: AppColors.white,
                 ),
               ),
+              if (s.vehicleAtRest && s.sensorSimulated) ...[
+                const SizedBox(height: 8),
+                const NeoBadge(
+                  'VEHÍCULO DETENIDO · SENSOR EN REPOSO',
+                  icon: Icons.local_parking,
+                  color: AppColors.soft,
+                ),
+              ],
               const SizedBox(height: 12),
               if (s.sensorError != null)
                 Text(

@@ -7,6 +7,8 @@ La app tiene dos roles, sin autenticación:
 - **Conductor:** comparte su posición cada 15 s y detecta frenazos bruscos con el acelerómetro.
 - **Supervisor de operaciones:** ve el vehículo en el mapa en tiempo real, consulta cuánto falta para llegar y conversa con el conductor por chat.
 
+Al llegar a 50 m o menos del punto de entrega, el conductor y el supervisor ven un aviso de llegada y el chat recibe un mensaje del sistema.
+
 Regla de negocio: un frenazo aislado solo se registra. **Dos frenazos en menos de un minuto** son conducción peligrosa: el supervisor recibe un aviso en pantalla y el chat muestra un mensaje del sistema.
 
 **Punto de entrega:** latitud `-0.2105`, longitud `-78.4910` (Quito).
@@ -51,7 +53,7 @@ lib/
     ├── splash/               # Pantalla de carga con el camión animado
     ├── driver/               # Pantalla del conductor (compone tracking + braking)
     ├── supervisor/           # Pantalla del supervisor (compone tracking + braking + eta)
-    ├── tracking/             # GPS real o simulado, envío cada 15 s, posición en vivo
+    ├── tracking/             # GPS real o simulado, envío cada 15 s, posición en vivo, llegada
     ├── braking/              # Acelerómetro, detector de frenazos, regla de 1 minuto, alertas
     ├── eta/                  # Proveedores de rutas con respaldo automático Valhalla → OSRM
     └── chat/                 # Mensajes en tiempo real y mensajes del sistema
@@ -91,8 +93,8 @@ Permisos de Android declarados: internet y ubicación (precisa y aproximada).
 ### 3. Pruebas
 
 ```bash
-flutter test      # 16 pruebas: regla de 1 minuto, detector, filtro de gravedad,
-                  # RegisterBrake, respaldo de rutas y decodificación de polilíneas
+flutter test      # 21 pruebas: regla de 1 minuto, detector, filtro de gravedad,
+                  # RegisterBrake, respaldo de rutas, polilíneas, llegada y sensor en reposo
 flutter analyze   # análisis estático
 ```
 
@@ -102,7 +104,7 @@ En la pantalla de inicio hay interruptores para probar todas las funciones sin c
 
 | Interruptor | Efecto |
 |---|---|
-| Sensor y GPS simulados | Acelerómetro con vibración de marcha; el vehículo avanza del patio a la entrega en unos 5 min |
+| Sensor y GPS simulados | Acelerómetro con vibración de marcha; el vehículo avanza del patio a la entrega en unos 5 min y al llegar se detiene (sensor en reposo) |
 | Negar permiso de ubicación | Simula que el conductor negó el permiso |
 | Falla Valhalla | Fuerza el uso del respaldo OSRM |
 | Falla OSRM | Junto con el anterior, simula que ningún servicio de rutas responde |

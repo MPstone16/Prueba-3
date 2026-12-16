@@ -88,6 +88,15 @@ class TrackingStatusCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (s.arrived) ...[
+                    const NeoNotice(
+                      title: 'LLEGASTE AL PUNTO DE ENTREGA',
+                      message: 'Se avisó al supervisor. Entrega el vehículo y presiona "Salir" para terminar el traslado.',
+                      icon: Icons.flag,
+                      color: AppColors.ok,
+                    ),
+                    const SizedBox(height: 14),
+                  ],
                   NeoSectionTitle(
                     'Posición en vivo',
                     icon: Icons.satellite_alt,
@@ -118,6 +127,14 @@ class TrackingStatusCard extends StatelessWidget {
                       fontSize: 13,
                     ),
                   ),
+                  if (s.distanceToDelivery != null && !s.arrived)
+                    Text(
+                      'Punto de entrega a ${formatDistance(s.distanceToDelivery!)} (línea recta)',
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
+                    ),
                   const Text(
                     'Se guarda una posición cada 15 segundos.',
                     style: TextStyle(

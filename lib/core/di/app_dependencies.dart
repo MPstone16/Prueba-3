@@ -23,6 +23,7 @@ import '../../features/tracking/data/repositories/device_location_repository_imp
 import '../../features/tracking/data/repositories/position_repository_impl.dart';
 import '../../features/tracking/domain/repositories/device_location_repository.dart';
 import '../../features/tracking/domain/repositories/position_repository.dart';
+import '../../features/tracking/domain/usecases/notify_arrival.dart';
 import '../../features/tracking/domain/usecases/send_current_position.dart';
 import '../config/app_config.dart';
 import '../simulation/simulation_settings.dart';
@@ -78,4 +79,6 @@ class AppDependencies {
       SendCurrentPosition(deviceLocation, positions);
 
   RegisterBrake get registerBrake => RegisterBrake(brakes, chat);
+
+  NotifyArrival get notifyArrival => NotifyArrival(chat);
 }

@@ -23,6 +23,7 @@ class DriverBrakingState extends Equatable {
     this.brakes = const [],
     this.outcome = BrakeOutcome.none,
     this.outcomeMessage,
+    this.vehicleAtRest = false,
   });
 
   final AccelReading? reading;
@@ -36,6 +37,9 @@ class DriverBrakingState extends Equatable {
   final BrakeOutcome outcome;
   final String? outcomeMessage;
 
+  /// Vehículo detenido en el punto de entrega.
+  final bool vehicleAtRest;
+
   DriverBrakingState copyWith({
     AccelReading? reading,
     double? netForce,
@@ -45,6 +49,7 @@ class DriverBrakingState extends Equatable {
     List<BrakeEvent>? brakes,
     BrakeOutcome? outcome,
     String? outcomeMessage,
+    bool? vehicleAtRest,
   }) => DriverBrakingState(
     reading: reading ?? this.reading,
     netForce: netForce ?? this.netForce,
@@ -54,6 +59,7 @@ class DriverBrakingState extends Equatable {
     brakes: brakes ?? this.brakes,
     outcome: outcome ?? this.outcome,
     outcomeMessage: outcomeMessage ?? this.outcomeMessage,
+    vehicleAtRest: vehicleAtRest ?? this.vehicleAtRest,
   );
 
   @override
@@ -66,6 +72,7 @@ class DriverBrakingState extends Equatable {
     brakes,
     outcome,
     outcomeMessage,
+    vehicleAtRest,
   ];
 }
 
@@ -94,6 +101,7 @@ class DriverBrakingCubit extends Cubit<DriverBrakingState> {
   Future<void> _queue = Future.value();
 
   void start() {
+    _accelerometer.setVehicleAtRest(false);
     emit(state.copyWith(sensorSimulated: _accelerometer.isSimulated));
     _sub = _accelerometer.readings().listen(
       _onReading,
@@ -128,6 +136,12 @@ class DriverBrakingCubit extends Cubit<DriverBrakingState> {
 
   /// Botón "Simular frenazo".
   void simulateBrake() => _accelerometer.injectBrake();
+
+  /// El vehículo llegó al destino: el sensor simulado pasa a reposo.
+  void setVehicleAtRest(bool atRest) {
+    _accelerometer.setVehicleAtRest(atRest);
+    if (!isClosed) emit(state.copyWith(vehicleAtRest: atRest));
+  }
 
   Future<void> _register(double magnitude, DateTime at, bool simulated) async {
     try {

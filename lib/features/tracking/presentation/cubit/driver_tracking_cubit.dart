@@ -6,6 +6,8 @@ import 'package:latlong2/latlong.dart';
 
 import '../../domain/entities/vehicle_position.dart';
 import '../../domain/repositories/device_location_repository.dart';
+import '../../domain/services/arrival_policy.dart';
+import '../../domain/usecases/notify_arrival.dart';
 import '../../domain/usecases/send_current_position.dart';
 
 enum TrackingStatus {
@@ -26,6 +28,8 @@ class DriverTrackingState extends Equatable {
     this.error,
     this.deniedForever = false,
     this.simulated = false,
+    this.distanceToDelivery,
+    this.arrived = false,
   });
 
   final TrackingStatus status;
@@ -36,6 +40,12 @@ class DriverTrackingState extends Equatable {
   final bool deniedForever;
   final bool simulated;
 
+  /// Distancia en línea recta al punto de entrega (m).
+  final double? distanceToDelivery;
+
+  /// true cuando el vehículo llegó al punto de entrega.
+  final bool arrived;
+
   DriverTrackingState copyWith({
     TrackingStatus? status,
     VehiclePosition? lastSent,
@@ -45,6 +55,8 @@ class DriverTrackingState extends Equatable {
     bool clearError = false,
     bool? deniedForever,
     bool? simulated,
+    double? distanceToDelivery,
+    bool? arrived,
   }) => DriverTrackingState(
     status: status ?? this.status,
     lastSent: lastSent ?? this.lastSent,
@@ -53,6 +65,8 @@ class DriverTrackingState extends Equatable {
     error: clearError ? null : (error ?? this.error),
     deniedForever: deniedForever ?? this.deniedForever,
     simulated: simulated ?? this.simulated,
+    distanceToDelivery: distanceToDelivery ?? this.distanceToDelivery,
+    arrived: arrived ?? this.arrived,
   );
 
   @override
@@ -64,6 +78,8 @@ class DriverTrackingState extends Equatable {
     error,
     deniedForever,
     simulated,
+    distanceToDelivery,
+    arrived,
   ];
 }
 
@@ -74,12 +90,18 @@ class DriverTrackingCubit extends Cubit<DriverTrackingState> {
     required this._sendPosition,
     required this.driverId,
     required this.interval,
+    required this._notifyArrival,
+    required this.destination,
+    this.arrivalPolicy = const ArrivalPolicy(),
   }) : super(const DriverTrackingState());
 
   final DeviceLocationRepository _location;
   final SendCurrentPosition _sendPosition;
   final String driverId;
   final Duration interval;
+  final NotifyArrival _notifyArrival;
+  final LatLng destination;
+  final ArrivalPolicy arrivalPolicy;
 
   Timer? _sendTimer;
   Timer? _ticker;
@@ -133,14 +155,21 @@ class DriverTrackingCubit extends Cubit<DriverTrackingState> {
     try {
       final p = await _sendPosition(driverId);
       if (isClosed || state.status != TrackingStatus.tracking) return;
+      final distance = arrivalPolicy.distanceMeters(p.latLng, destination);
+      final justArrived =
+          !state.arrived && arrivalPolicy.hasArrived(p.latLng, destination);
       emit(
         state.copyWith(
           lastSent: p,
           sentCount: state.sentCount + 1,
           secondsToNext: interval.inSeconds,
           clearError: true,
+          distanceToDelivery: distance,
+          arrived: state.arrived || justArrived,
         ),
       );
+      // Un solo aviso por sesión, en el momento de la llegada.
+      if (justArrived) await _notifyArrival(p).catchError((_) {});
     } catch (e) {
       if (isClosed || state.status != TrackingStatus.tracking) return;
       emit(

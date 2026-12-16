@@ -43,6 +43,9 @@ class AccelerometerRepositoryImpl implements AccelerometerRepository {
   }
 
   @override
+  void setVehicleAtRest(bool atRest) => _simulated.atRest = atRest;
+
+  @override
   void injectBrake() {
     if (_settings.enabled) {
       _simulated.injectBrake();

@@ -31,6 +31,8 @@ class DriverPage extends StatelessWidget {
             sendPosition: deps.sendCurrentPosition,
             driverId: AppConfig.driverId,
             interval: AppConfig.positionInterval,
+            notifyArrival: deps.notifyArrival,
+            destination: AppConfig.deliveryPoint,
           )..start(),
         ),
         BlocProvider(
@@ -63,48 +65,54 @@ class _DriverView extends StatelessWidget {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) context.read<DriverTrackingCubit>().stop();
       },
-      child: Scaffold(
-        body: SafeArea(
-          child: Column(
-            children: [
-              NeoRoleHeader(
-                role: 'CONDUCTOR',
-                subtitle: '${AppConfig.driverId} · ${AppConfig.vehicleLabel}',
-                icon: Icons.directions_car_filled,
-                color: AppColors.signal,
-                onExit: () => _exit(context),
-              ),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-                  children: [
-                    const TrackingStatusCard(),
-                    const SizedBox(height: 16),
-                    const SensorCard(),
-                    const SizedBox(height: 16),
-                    NeoButton(
-                      label: 'Simular frenazo',
-                      icon: Icons.car_crash,
-                      color: AppColors.cone,
-                      foreground: AppColors.white,
-                      onPressed: () =>
-                          context.read<DriverBrakingCubit>().simulateBrake(),
-                    ),
-                    const SizedBox(height: 16),
-                    const BrakeLog(),
-                    const SizedBox(height: 16),
-                    NeoButton(
-                      label: 'Abrir chat con supervisor',
-                      icon: Icons.chat_bubble,
-                      color: AppColors.white,
-                      onPressed: () =>
-                          Navigator.of(context)
-                              .push(ChatPage.route(ChatSender.conductor)),
-                    ),
-                  ],
+      // Al llegar al punto de entrega el vehículo se detiene: sensor simulado en reposo.
+      child: BlocListener<DriverTrackingCubit, DriverTrackingState>(
+        listenWhen: (a, b) => !a.arrived && b.arrived,
+        listener: (context, _) =>
+            context.read<DriverBrakingCubit>().setVehicleAtRest(true),
+        child: Scaffold(
+          body: SafeArea(
+            child: Column(
+              children: [
+                NeoRoleHeader(
+                  role: 'CONDUCTOR',
+                  subtitle: '${AppConfig.driverId} · ${AppConfig.vehicleLabel}',
+                  icon: Icons.directions_car_filled,
+                  color: AppColors.signal,
+                  onExit: () => _exit(context),
                 ),
-              ),
-            ],
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
+                    children: [
+                      const TrackingStatusCard(),
+                      const SizedBox(height: 16),
+                      const SensorCard(),
+                      const SizedBox(height: 16),
+                      NeoButton(
+                        label: 'Simular frenazo',
+                        icon: Icons.car_crash,
+                        color: AppColors.cone,
+                        foreground: AppColors.white,
+                        onPressed: () =>
+                            context.read<DriverBrakingCubit>().simulateBrake(),
+                      ),
+                      const SizedBox(height: 16),
+                      const BrakeLog(),
+                      const SizedBox(height: 16),
+                      NeoButton(
+                        label: 'Abrir chat con supervisor',
+                        icon: Icons.chat_bubble,
+                        color: AppColors.white,
+                        onPressed: () =>
+                            Navigator.of(context)
+                                .push(ChatPage.route(ChatSender.conductor)),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -29,13 +29,16 @@
 
 ## Verificaciones complementarias
 
-**Pruebas automáticas.** `flutter test`: 16 de 16 pasan.
+**Pruebas automáticas.** `flutter test`: 21 de 21 pasan.
 - Regla de conducción peligrosa: 30 s y 59 s generan alerta; 61 s no.
 - Detector de frenazos: umbral y enfriamiento de 3 s para no contar dos veces el mismo frenazo.
 - Filtro de gravedad.
 - Caso de uso `RegisterBrake` en los tres escenarios de frenazos.
 - Respaldo Valhalla → OSRM: enfriamiento de 2 min y falla de ambos.
 - Decodificación de la polilínea de Valhalla.
+- Llegada: regla de 50 m, un único aviso por sesión y acelerómetro simulado en reposo.
+
+**Aviso de llegada (función adicional, fuera de los escenarios).** Con GPS real puse la ubicación del emulador en el punto de entrega (`adb emu geo fix -78.4910 -0.2105`) y entré como conductor. En Supabase quedó un solo mensaje del sistema, "LLEGADA · CONDUCTOR-01 llegó al punto de entrega a las 21:30:41 (-0.21050, -78.49100)", que no se repitió en los envíos siguientes. Por indicación del cliente no se tomaron capturas de esta función.
 
 **Análisis estático.** `flutter analyze` termina sin problemas.
 

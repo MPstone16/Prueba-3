@@ -15,6 +15,7 @@ import '../../../eta/presentation/cubit/eta_cubit.dart';
 import '../../../eta/presentation/widgets/eta_card.dart';
 import '../../../tracking/presentation/cubit/supervisor_map_cubit.dart';
 import '../../../tracking/presentation/widgets/vehicle_map.dart';
+import '../../../tracking/presentation/widgets/arrival_banner.dart';
 
 /// Pantalla del supervisor: mapa en vivo, tiempo de llegada, avisos y chat.
 class SupervisorPage extends StatelessWidget {
@@ -87,6 +88,7 @@ class _SupervisorViewState extends State<_SupervisorView> {
                   padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
                   children: [
                     const AlertBanner(),
+                    const ArrivalBanner(),
                     const _MapCard(),
                     const SizedBox(height: 16),
                     EtaCard(onRefresh: _refreshEta),
