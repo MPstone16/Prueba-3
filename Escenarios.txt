@@ -1,0 +1,37 @@
+Escenarios:
+
+Selección de rol:
+1: Entrar con un rol:
+La aplicación muestra: "Entrar como conductor" o "Entrar como supervisor"
+Cuando el usuario presiona uno de los botones accede a la pantalla de ese rol
+2: Salir del rol:
+Cuando el usuario ya entra a la pantalla de su rol, al presionar salir vuelve a la pantalla de inicio y la aplicación deja de enviar posiciones.
+
+Detección de frenazos:
+1. Lectura del sensor:
+El conductor tiene abierta su pantalla y cuando el teléfono se mueve => se ve la lectura del acelerómetro actualizándose y la indicación de si es real o simulada.
+2: Frenazo aislado:
+El conductor tiene abierta su pantalla, se detecta el frenazo, con el sensor real o con el botón de "Simular frenazo", y no hubo otro en el ultimo minuto.
+Entonces el frenazo se guarda con la posición, pero no se avisa al supervisor.
+3. Conducción brusca:
+Dado que ya se registro un frenazo, cuando se detecta otro antes de pasar un minuto => el supervisor ve un aviso en su pantalla y el chat aparece un mensaje del sistema de alerta.
+4. Frenazos separados:
+Dado que ya se registro un frenazo y el siguiente ocurre después de mas de un minuto entonces no se avisa al supervisor
+
+Posición en el mapa:
+1. Seguimiento:
+Dado que el conductor concedió el permiso de ubicación cuando pasan 15 segundos => su posición se guarda y el marcador del vehículo se mueve en el mapa del supervisor *sin recargar la pantalla*, junto al marcador fijo del punto de entrega
+2. Permiso negado:
+Dado que el conductor abre su pantalla y se niega el permiso de ubicación => se muestra un mensaje que explica para que se necesita y la aplicación no se cierra.
+
+Tiempo estimado de llegada
+1. Consulta de la ruta:
+Dado que existe una posición del vehículo, cuándo el supervisor abre su pantalla o presiona Actualizar 0> se muestra la distancia y el tiempo que faltan para llegar al unto de entrega por carretera.
+2. Falla de la API
+Dado que la consulta de la ruta falla, cuando el supervisor mira la tarjeta del tiempo de llegada => se muestra "No se pudo calcular el tiempo de llegada", con un botón Reintentar y la aplicación no se cierra.
+
+Chat
+1. Mensaje en tiempo real:
+Si los dos roles tienen el chat abierto en dispositivos distintos y uno envía un mensaje => el otro lo ve aparecer sin recargar.
+2. Historial y mensajes del sistema
+Dado que existen mensajes guardados, cuando el usuario abre el chat => ve mensaje anteriores en orden, y los mensajes del sistema se distinguen de los escritos por las personas.

@@ -1,0 +1,42 @@
+Contexto:
+Una empresa de logística translada autos nuevos desde el patio de un concesionario hasta el punto de entrega. Si un auto sufre un choque o el conductor comte una infraccion durante el translado, la empresa paga el daño o la multa. Por eso quiere una apliacion para dos personas: el conductor que hace el tranlado y el supervisor de operaciones.
+
+El teléfono del conductor, en el soporte del auto, comparte su posición y detecta los frenazos buscos . el supervisor ve el vehiculo en un mapa, sabe cuanto el falta para llegar y conversar con el conductor por chat. Un frenazo aislado, como el de un semáforo, solo se registra; dos frenazos en menos de un minuto son señal de conducción peligrosa y se avisa al supervisor.
+
+El punto de entrega es en latitud -0.13 y la longitud .78.51
+
+
+Tecnologias:
+ 
+flutter
+Base de datos: Supabase con realtime
+(No es necesario auth, los roles pueden ser valores quemados)
+
+OpenStreetMap
+
+Busca y usa una api que ofrezca rutas, distancia y el tiempo por carretera (Referencias: OSRM u OpenRouteService) debe ser gratuito
+
+Arquitectura Clean separada por features
+
+Extras:
+Prioriza la creación del APK.
+Para probar la aplicación debe existir la opción de simulación que permita simular todas las funciones de la aplicación
+
+Creación de archivos para la documentación:
+Verificación.md :
+En una tabla incluir: Funcionalidad, Escenario, Como lo probé, Resultado y Evidencia
+
+Debe contener una fila por cada escenario y en evidencia debe incluir la ruta a donde este guardada la imagen
+Si cumple en resultado se guarda como cumple.
+En como los probe debes escribir si se uso el sensor real o simulado y que hiciste.
+
+
+Guia de Uso.md: es una guía de uso
+----------------
+Diseño:
+Debe ser Neobrutalismo con un enfoque profesional y una temática relacionada con el contexto.
+
+
+Si encuentra alguna inconsistencia o le hace falta alguna información durante el desarrollo debe preguntarme antes de hacer algún cambio.
+
+Los escenarios planteados so inmutables y si algún cambio rompe las soluciones que implementes para los escenarios debe replantearse para que funcione.
